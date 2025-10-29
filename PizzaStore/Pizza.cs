@@ -10,33 +10,23 @@ namespace PizzaStore
 {
     class Pizza
     {
-        public int Number { get; set; }
-        public string Name { get; set; } = string.Empty;
-        public List<string> Description { get; set; } = new();
-        public int Pris { get; set; }
+        public int Number { get;}
+        public string Name { get;}
+        public string Description { get;}
+        public int Price { get;}
 
-        public Dictionary<int, Pizza> Pizzas { get; private set; }
-
-        public Pizza()
+        public Pizza(int number, string name, string description, int price)
         {
-            Pizzas = LoadFromFile();
+            Number = number;
+            Name = name;
+            Description = description;
+            Price = price;
         }
 
-
-        public static Dictionary<int, Pizza> LoadFromFile()
+        public override string ToString()
         {
-            
-            var filePath = Path.Combine(AppContext.BaseDirectory, "pizzas.json");
-            
-            var json = File.ReadAllText(filePath);
-            var options = new JsonSerializerOptions
-            {
-                PropertyNameCaseInsensitive = true
-            };
-
-            var pizzas = JsonSerializer.Deserialize<Dictionary<int, Pizza>>(json, options) ?? new Dictionary<int, Pizza>();
-
-            return pizzas;
+            return $"{Number} {Name} - {Price}kr\n{Description}\n";
         }
+
     }
 }

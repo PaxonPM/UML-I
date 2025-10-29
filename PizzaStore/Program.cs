@@ -3,7 +3,19 @@
 
 using PizzaStore;
 
-Pizza PizzaObj = new Pizza();
+
+Store ObjStore = new Store();
+
+ObjStore.Start();
 
 
-Console.WriteLine($"{PizzaObj.Pizzas}");
+
+
+
+
+
+
+
+
+
+
